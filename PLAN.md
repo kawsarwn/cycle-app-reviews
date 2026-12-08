@@ -1,0 +1,73 @@
+# PLAN: cycle-app-reviews
+
+**Question.** What problems hurt people who use cycle-tracking and wearable apps most, by app and by category?
+
+**Status:** DRAFT, Step 1. Nothing collected yet. Every `DECISION` line below is filled in with the owner's own words before it is final.
+
+## 1. Apps
+
+Proposed by Claude, from the project brief. IDs found by web search on 2026-12-08 (direct store access is blocked from this environment, see §6).
+
+| App | App Store ID | Google Play ID | Source (App Store) | Source (Google Play) |
+|---|---|---|---|---|
+| Oura | 1043837948 | com.ouraring.oura | https://apps.apple.com/us/app/oura/id1043837948 | https://play.google.com/store/apps/details?id=com.ouraring.oura&hl=en_US |
+| Natural Cycles | 765535549 | com.naturalcycles.cordova | https://apps.apple.com/us/app/natural-cycles-fertility-app/id765535549 | https://play.google.com/store/apps/details?id=com.naturalcycles.cordova&hl=en |
+| Clue | 657189652 | com.clue.android | https://apps.apple.com/us/app/clue-period-cycle-tracker/id657189652 | https://play.google.com/store/apps/details?id=com.clue.android |
+| Flo | 1038369065 | org.iggymedia.periodtracker | https://apps.apple.com/us/app/flo-cycle-period-tracker/id1038369065 | https://play.google.com/store/apps/details?id=org.iggymedia.periodtracker&hl=en_US |
+| WHOOP | 933944389 | com.whoop.android | https://apps.apple.com/us/app/whoop/id933944389 | https://play.google.com/store/apps/details?id=com.whoop.android&hl=en_CA |
+| Lively (Lively Cycle, LLC) | 6447674634 | com.app.lively_app | https://apps.apple.com/us/app/lively-period-tracker-cycle/id6447674634 | https://play.google.com/store/apps/details?id=com.app.lively_app&hl=en_US |
+
+Look-alike apps to avoid: "Period Tracker: Natural Cycles" (id1064911742, a different developer), "Oura Research" (com.ouraring.edge, study participants only), and several unrelated apps named "Lively" (e.g. id6749562172, a social/live-streaming app).
+
+DECISION (apps), in the owner's words: "Add Lively to the list as well." / "That's the right lively. If we're gonna use flow, FLO, then lively, we can use that as well."
+Note: Flo and Lively are phone apps; Oura and WHOOP are wearables; Natural Cycles and Clue are apps that also read wearable data.
+
+## 2. Scope
+
+Scope (from the decisions below):
+- Store region: US and Canada (App Store `us` and `ca` feeds; Google Play `country="us"` and `country="ca"`, `lang="en"`).
+- Time window: reviews dated in the 12 months before the collection date.
+- Collect: all star ratings (1 to 5), so the share of negative reviews can be reported.
+- Analyse: 1 to 3 star reviews only.
+
+Known limit to decide on: Apple's public RSS feed only returns the most recent reviews (a capped number of pages), so for busy apps it may not reach back a full 12 months. Collection will report how far back each feed actually goes, and will not fill gaps another way.
+
+DECISION (scope), in the owner's words: "for the scope, pick US and Canada. And well, first let's evaluate whether we can consider all of stores available. Pick last 12 months, collect all star ratings, analyze 1 to 3 stars."
+DECISION (3 stars), in the owner's words: "the 3-star reviews can count as negative."
+DECISION (countries), in the owner's words: "I mean A, as in all countries. But if it's too much, then we can stay with North America, so US and Canada, English only."
+Claude's assessment (2026-12-08): all countries is too much for this project. Apple's feed is per country (~150 storefronts), many reviews are not in English, and the owner hand-labels the spot check in English, so non-English reviews would need a translation step that adds its own errors. Following the owner's fallback: US and Canada, English only. Non-English reviews (e.g. French in Canada) are dropped and their count is reported.
+
+## 3. Codebook
+
+See [CODEBOOK.md](CODEBOOK.md). Drafted from general product knowledge before any review was read. Up to 2 categories per review. Each label row records the codebook version.
+
+DECISION (codebook edits), in the owner's words: "If you are unsure between two categories, show me them and I will decide. And that's it." → CODEBOOK v1.0.
+
+## 4. Spot check
+
+- After labelling, a random 10% sample of labelled reviews goes into `spotcheck.csv`, **without** the model's labels.
+- The random seed is fixed and written here before the sample is drawn.
+- The owner hand-labels the sample blind against the same codebook.
+- Agreement is reported per category. Proposed measure: for each category, percent agreement on "has this category / doesn't", plus Cohen's kappa, with the count of reviews in the sample that carry that category.
+- Categories below the threshold are reported as **low-confidence**.
+
+DECISION (agreement measure), in the owner's words: "okay, on question 4" (agreed to Claude's suggestion: percent agreement plus Cohen's kappa, per category).
+DECISION (threshold), in the owner's words: "we can go through the spot check later". Claude suggested kappa 0.6. The threshold is written here **before** the two label sets are compared, so it can't be chosen to fit the result.
+DECISION (owner-decided reviews in the spot check), in the owner's words: "a, leave them out." Reviews with `decided_by = owner` are excluded from the spot-check draw.
+Seed: _set at Step 3_
+
+## 5. Steps
+
+1. PLAN.md + CODEBOOK.md + .gitignore committed before any review is downloaded. ← we are here
+2. Collection: Apple customer-reviews RSS feed; `google-play-scraper` for Google Play. Respect rate limits; if a source refuses or limits us, stop and report. Drop reviewer names on load. Keep: review id, app, store, date, rating, title, text. Raw data in `data/raw/` (gitignored).
+3. Labelling of 1 to 3 star reviews in batches → `data/labels.csv` (gitignored; columns: review id, categories, codebook version, decided_by). Then `spotcheck.csv`.
+4. Analysis after the spot check: share of negative reviews per category per app, with counts; agreement per category; `run_all.py` reproduces every README number; pytest on small fake data; README.
+
+## 6. Open issues
+
+- From this cloud environment, `itunes.apple.com`, `apps.apple.com` and `play.google.com` are blocked by the network policy. Step 2 needs the first and last allowed. To be decided at Step 2.
+
+## 7. Out of scope
+
+- Nothing about Clair Health's own product, which isn't public.
+- No claims about how common a problem is among all users: reviews are self-selected and skew negative.

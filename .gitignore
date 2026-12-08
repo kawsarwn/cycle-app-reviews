@@ -1,0 +1,8 @@
+# Raw reviews and model labels never go into git
+data/raw/
+data/labels.csv
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
