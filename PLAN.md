@@ -63,9 +63,14 @@ Seed: _set at Step 3_
 3. Labelling of 1 to 3 star reviews in batches → `data/labels.csv` (gitignored; columns: review id, categories, codebook version, decided_by). Then `spotcheck.csv`.
 4. Analysis after the spot check: share of negative reviews per category per app, with counts; agreement per category; `run_all.py` reproduces every README number; pytest on small fake data; README.
 
+## 5b. Collection log
+
+- 2026-12-08: first App Store run. Oura US: 10 pages, 500 reviews. Oura Canada page 2: HTTP 403 from Apple. Stopped as planned; nothing saved (script bug: it discarded rows on stop). A single manual re-request of that page was answered normally, so the refusal was temporary.
+DECISION (after the 403), in the owner's words: "a, go slower and fix the save bug". Option (a) was: 10 seconds between requests; after a refusal wait 60 seconds and retry that request once; if refused again, stop for good and report. The script's identity (User-Agent) is not changed. Same rule for Google Play. Rows collected before a stop are saved.
+
 ## 6. Open issues
 
-- From this cloud environment, `itunes.apple.com`, `apps.apple.com` and `play.google.com` are blocked by the network policy. Step 2 needs the first and last allowed. To be decided at Step 2.
+- Network: `itunes.apple.com` and `play.google.com` were added to this project's cloud environment on 2026-12-08 for Step 2.
 
 ## 7. Out of scope
 

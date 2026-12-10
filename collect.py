@@ -22,14 +22,29 @@ from config import APPS, COUNTRIES, FIELDS, RAW_DIR, WINDOW_DAYS
 
 APPLE_URL = "https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json"
 APPLE_MAX_PAGES = 10  # the feed's own limit
-APPLE_PAUSE_S = 3
+APPLE_PAUSE_S = 10
 PLAY_BATCH = 200
-PLAY_PAUSE_S = 3
+PLAY_PAUSE_S = 10
+RETRY_WAIT_S = 60  # after a refusal: wait, retry once, then stop for good
 PLAY_MAX_REQUESTS = 2000  # safety guard per app/country; reported if hit
 
 
 class SourceRefused(Exception):
-    """The store refused or limited us. We stop instead of working around it."""
+    """The store refused or limited us twice. We stop instead of working around it."""
+
+
+def once_more_after_refusal(fetch, what, log):
+    """Run fetch(). If refused, wait RETRY_WAIT_S and try exactly once more."""
+    try:
+        return fetch()
+    except Exception as first:
+        log.append({"refused": what, "error": repr(first), "action": f"wait {RETRY_WAIT_S}s, retry once"})
+        print(f"refused: {what}: {first!r}; waiting {RETRY_WAIT_S}s to retry once", flush=True)
+        time.sleep(RETRY_WAIT_S)
+        try:
+            return fetch()
+        except Exception as second:
+            raise SourceRefused(f"{what}: refused twice ({second!r})")
 
 
 def apple_entry_to_row(entry, app, country):
@@ -60,18 +75,16 @@ def play_review_to_row(r, app, country):
     }
 
 
-def collect_apple(log):
-    rows = []
+def collect_apple(log, rows):
     for app, ids in APPS.items():
         for country in COUNTRIES:
             got = 0
             for page in range(1, APPLE_MAX_PAGES + 1):
                 url = APPLE_URL.format(country=country, page=page, app_id=ids["apple"])
-                try:
+                def fetch(url=url):
                     with urllib.request.urlopen(url, timeout=30) as resp:
-                        data = json.load(resp)
-                except urllib.error.HTTPError as e:
-                    raise SourceRefused(f"apple {app}/{country} page {page}: HTTP {e.code}")
+                        return json.load(resp)
+                data = once_more_after_refusal(fetch, f"apple {app}/{country} page {page}", log)
                 entries = data["feed"].get("entry", [])
                 if isinstance(entries, dict):  # a page with one entry
                     entries = [entries]
@@ -86,23 +99,21 @@ def collect_apple(log):
             log.append({"store": "apple", "app": app, "country": country,
                         "pages": page, "reviews": got})
             print(f"apple {app:15s} {country} pages={page} reviews={got}", flush=True)
-    return rows
 
 
-def collect_play(log, cutoff):
+def collect_play(log, rows, cutoff):
     from google_play_scraper import Sort, reviews
 
-    rows = []
     for app, ids in APPS.items():
         for country in COUNTRIES:
             token, got, requests, reason = None, 0, 0, "end of reviews"
             while True:
-                try:
-                    batch, token = reviews(ids["play"], lang="en", country=country,
-                                           sort=Sort.NEWEST, count=PLAY_BATCH,
-                                           continuation_token=token)
-                except Exception as e:  # the package wraps HTTP errors
-                    raise SourceRefused(f"play {app}/{country} after {requests} requests: {e!r}")
+                def fetch(token=token):
+                    return reviews(ids["play"], lang="en", country=country,
+                                   sort=Sort.NEWEST, count=PLAY_BATCH,
+                                   continuation_token=token)
+                batch, token = once_more_after_refusal(
+                    fetch, f"play {app}/{country} request {requests + 1}", log)
                 requests += 1
                 for r in batch:
                     rows.append(play_review_to_row(r, app, country))
@@ -122,7 +133,6 @@ def collect_play(log, cutoff):
             log.append({"store": "play", "app": app, "country": country,
                         "requests": requests, "reviews": got, "stopped": reason})
             print(f"play  {app:15s} {country} requests={requests} reviews={got} ({reason})", flush=True)
-    return rows
 
 
 def write_rows(rows, path):
@@ -136,16 +146,21 @@ def main(source):
     os.makedirs(RAW_DIR, exist_ok=True)
     started = datetime.now(timezone.utc)
     cutoff = started - timedelta(days=WINDOW_DAYS)
-    log, status = [], "complete"
+    log, rows, status = [], [], "complete"
     try:
-        rows = collect_apple(log) if source == "apple" else collect_play(log, cutoff)
+        if source == "apple":
+            collect_apple(log, rows)
+        else:
+            collect_play(log, rows, cutoff)
     except SourceRefused as e:
-        status, rows = f"STOPPED: {e}", []
+        status = f"STOPPED: {e}"
         print(status, file=sys.stderr)
+    # Save whatever was collected, even after a stop.
     if rows:
         write_rows(rows, os.path.join(RAW_DIR, f"{source}.csv"))
     meta = {"source": source, "started_utc": started.isoformat(),
-            "cutoff_utc": cutoff.isoformat(), "status": status, "runs": log}
+            "cutoff_utc": cutoff.isoformat(), "status": status,
+            "rows_saved": len(rows), "runs": log}
     with open(os.path.join(RAW_DIR, f"{source}_log.json"), "w") as f:
         json.dump(meta, f, indent=2)
     return 0 if status == "complete" else 1
