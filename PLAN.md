@@ -68,6 +68,10 @@ Seed: _set at Step 3_
 - 2026-12-08: first App Store run. Oura US: 10 pages, 500 reviews. Oura Canada page 2: HTTP 403 from Apple. Stopped as planned; nothing saved (script bug: it discarded rows on stop). A single manual re-request of that page was answered normally, so the refusal was temporary.
 DECISION (after the 403), in the owner's words: "a, go slower and fix the save bug". Option (a) was: 10 seconds between requests; after a refusal wait 60 seconds and retry that request once; if refused again, stop for good and report. The script's identity (User-Agent) is not changed. Same rule for Google Play. Rows collected before a stop are saved.
 
+- 2026-12-10: App Store run complete, no refusals: 4,440 reviews (12 app/country feeds). The feed's 500-review cap means busy apps reach back only weeks to months (e.g. Flo US: 2026-11-04 to 2026-12-09), so App Store coverage of the 12-month window differs by app.
+- 2026-12-10: Google Play probe (one page of 200 per app per country) returned identical reviews for `us` and `ca` for all 6 apps.
+DECISION (Google Play countries), in the owner's words: "a, collect google play once". Collected with `country="us"`, `lang="en"`, labelled `us+ca` (not separable).
+
 ## 6. Open issues
 
 - Network: `itunes.apple.com` and `play.google.com` were added to this project's cloud environment on 2026-12-08 for Step 2.

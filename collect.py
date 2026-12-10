@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from config import APPS, COUNTRIES, FIELDS, RAW_DIR, WINDOW_DAYS
+from config import APPS, COUNTRIES, FIELDS, PLAY_COUNTRY_LABEL, PLAY_QUERY_COUNTRY, RAW_DIR, WINDOW_DAYS
 
 APPLE_URL = "https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json"
 APPLE_MAX_PAGES = 10  # the feed's own limit
@@ -105,7 +105,7 @@ def collect_play(log, rows, cutoff):
     from google_play_scraper import Sort, reviews
 
     for app, ids in APPS.items():
-        for country in COUNTRIES:
+        for country in [PLAY_QUERY_COUNTRY]:
             token, got, requests, reason = None, 0, 0, "end of reviews"
             while True:
                 def fetch(token=token):
@@ -116,7 +116,7 @@ def collect_play(log, rows, cutoff):
                     fetch, f"play {app}/{country} request {requests + 1}", log)
                 requests += 1
                 for r in batch:
-                    rows.append(play_review_to_row(r, app, country))
+                    rows.append(play_review_to_row(r, app, PLAY_COUNTRY_LABEL))
                 got += len(batch)
                 time.sleep(PLAY_PAUSE_S)
                 if not batch:

@@ -9,7 +9,11 @@ APPS = {
     "lively": {"apple": "6447674634", "play": "com.app.lively_app"},
 }
 
-COUNTRIES = ["us", "ca"]
+COUNTRIES = ["us", "ca"]  # App Store: one feed per country
+# Google Play returned identical English reviews for us and ca (probe, 2026-12-10),
+# so it is collected once and labelled as not separable.
+PLAY_QUERY_COUNTRY = "us"
+PLAY_COUNTRY_LABEL = "us+ca"
 WINDOW_DAYS = 365  # "last 12 months"
 
 # The only fields kept from either store. Reviewer names are never written.
