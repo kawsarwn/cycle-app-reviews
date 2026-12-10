@@ -71,6 +71,7 @@ DECISION (after the 403), in the owner's words: "a, go slower and fix the save b
 - 2026-12-10: App Store run complete, no refusals: 4,440 reviews (12 app/country feeds). The feed's 500-review cap means busy apps reach back only weeks to months (e.g. Flo US: 2026-11-04 to 2026-12-09), so App Store coverage of the 12-month window differs by app.
 - 2026-12-10: Google Play probe (one page of 200 per app per country) returned identical reviews for `us` and `ca` for all 6 apps.
 DECISION (Google Play countries), in the owner's words: "a, collect google play once". Collected with `country="us"`, `lang="en"`, labelled `us+ca` (not separable).
+- 2026-12-10: Google Play run complete, no refusals: 19,400 reviews, 18,731 in the 12-month window (5,922 rated 1 to 3). Collection stopped per app once a page passed the cutoff, so the share in the window is high by design. Flo is 13,200 of the 19,400.
 
 ## 6. Open issues
 
