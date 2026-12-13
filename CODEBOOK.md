@@ -1,6 +1,6 @@
 # CODEBOOK
 
-**Version:** v1.0 (approved by the owner, 2026-12-08)
+**Version:** v1.1 (approved by the owner, 2026-12-13: "approved, commit v1.1 and start labelling")
 **Written:** 2026-12-08, from general product knowledge, before any review was downloaded or read.
 
 ## Rules
@@ -21,14 +21,17 @@
 | `trust_explanation` | The user doesn't understand or trust why the app says what it says. | "Why did it change my prediction?"; scores feel like a black box; contradictory messages; doubts the science; feels misled by claims. | A specific prediction that was simply wrong with no "why" (→ `prediction_accuracy`); data selling/sharing worries (→ `privacy`). |
 | `notifications` | Alerts and reminders are too many, too few, wrong, or can't be controlled. | Spammy pushes; missing reminders; wrong-time alerts; can't turn off; upsell pushes. | Marketing emails about paying (→ `subscription_price`) unless the complaint is about the alerts themselves. |
 | `battery_hardware` | The physical device fails or disappoints. | Battery life; charging problems; sizing/fit; ring/strap/band breaks, scratches, irritates skin; replacements and warranty for the device. | Pairing/sync (→ `pairing_sync`); price of the device itself (→ `subscription_price`). |
-| `subscription_price` | Cost, paywalls or billing feel unfair. | Membership fee; features moved behind paywall; hard to cancel; unexpected charge; refund problems; device + subscription total too high. | Wanting more features without a price complaint (→ `other`). |
+| `subscription_price` | Cost, paywalls or billing feel unfair. | Membership fee; features moved behind paywall; hard to cancel; unexpected charge; refund problems; device + subscription total too high. | Wanting more features without a price complaint (→ `other`); refund refused by support (→ `subscription_price;customer_support`). |
 | `privacy` | Worries about how personal or health data is collected, shared or kept. | Data selling/sharing; reproductive data and legal risk; account deletion; tracking/ads; "anonymous mode" doubts. | General distrust of the science (→ `trust_explanation`). |
 | `onboarding` | Getting started is hard or confusing. | Setup, account creation, sign-in loops, first sizing kit, first-cycle calibration wait, confusing first screens. | Later bugs after setup works (→ `bugs_crashes`). |
 | `bugs_crashes` | The app itself misbehaves. | Crashes; freezes; buttons not working; logged data disappears inside the app; slow loading; bad update broke features. | Device–app connection problems (→ `pairing_sync`). |
-| `other` | A real complaint that fits none of the above, or no clear complaint. | Customer support only; missing feature requests; content/tone of articles; design taste; empty. | Anything that fits a category above. |
+| `ux_navigation` | The app is hard to find your way around or to use. | Cluttered or confusing screens; too many taps to log something; can't find a feature or setting; redesign moved things; layout/orientation problems; not accessible (e.g. not ADHD-friendly). | A feature that is broken or errors (→ `bugs_crashes`); trouble only during first setup (→ `onboarding`). |
+| `ai_assistant` | The built-in AI assistant, advisor or chatbot is unhelpful or unwanted. | AI advisor/coach gives generic, wrong or made-up answers; forgets context; can't be turned off; AI pop-ups. | Scores or predictions (→ `prediction_accuracy`, `trust_explanation`); a support chatbot used to reach the company (→ `customer_support`). |
+| `customer_support` | Contact with the company is slow, unhelpful or refuses help. | Slow or no replies; bot gatekeeping before a human; refused refund, replacement or warranty; issue unresolved after contact. | The underlying problem itself still gets its own category (e.g. a battery the company won't replace → `battery_hardware;customer_support`). |
+| `other` | A real complaint that fits none of the above, or no clear complaint. | Missing feature requests; missing language; content/tone of articles; design taste; empty. | Anything that fits a category above. |
 
 ## Changelog
 
 - v0.1 (2026-12-08): first draft by Claude for owner review.
 - v1.0 (2026-12-08): non-English reviews dropped before labelling (follows PLAN.md §2); unsure cases go to the owner. Owner on the rest: "And that's it."
-
+- v1.1 (2026-12-13, approved): added `ux_navigation`, `ai_assistant`, `customer_support`, taken out of `other`. Reason: in the first labelled batch (60 Oura App Store reviews), many complaints about navigation, the AI assistant and support fell into `other`. Owner's words: "add the three new categories". Batch 1 is relabelled under v1.1 so every label uses one codebook version. Note for the README: this change was made after reading 60 reviews, so it is not fully independent of the data.

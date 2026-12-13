@@ -15,10 +15,11 @@ import sys
 
 import pandas as pd
 
-CODEBOOK_VERSION = "v1.0"
+CODEBOOK_VERSION = "v1.1"
 CATEGORIES = {"pairing_sync", "prediction_accuracy", "trust_explanation", "notifications",
               "battery_hardware", "subscription_price", "privacy", "onboarding",
-              "bugs_crashes", "other"}
+              "bugs_crashes", "ux_navigation", "ai_assistant", "customer_support",
+              "other"}
 TO_LABEL = "data/to_label.csv"
 LABELS = "data/labels.csv"
 UNSURE = "data/unsure.csv"
