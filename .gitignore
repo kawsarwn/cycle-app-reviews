@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+data/to_label.csv
+data/unsure.csv
+data/label_batches/
