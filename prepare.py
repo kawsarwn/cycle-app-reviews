@@ -7,6 +7,8 @@ and prints the counts dropped at each step.
 Language rule (owner: "okay on language detection"): lingua-language-detector,
 all languages. Reviews shorter than SHORT_CHARS characters are kept as English,
 because detectors guess badly on a few words.
+Owner: "put back the English ones": reviews in lang_overrides.csv were dropped by
+the detector, read by hand, and are clearly English, so they are kept.
 """
 
 import json
@@ -18,6 +20,7 @@ from config import RAW_DIR
 
 SHORT_CHARS = 20
 OUT = "data/to_label.csv"
+OVERRIDES = "lang_overrides.csv"
 
 
 def load_store(store):
@@ -46,6 +49,7 @@ def main():
     from lingua import LanguageDetectorBuilder
 
     detector = LanguageDetectorBuilder.from_all_languages().build()
+    overrides = set(pd.read_csv(OVERRIDES, dtype=str)["review_id"])
     parts, report = [], []
     for store in ["apple", "play"]:
         df, cutoff = load_store(store)
@@ -55,10 +59,14 @@ def main():
         df = df[df["rating"] <= 3]
         n2 = len(df)
         full = (df["title"].str.strip() + " " + df["text"].str.strip()).str.strip()
-        df = df[english_mask(full, detector)]
+        detected = english_mask(full, detector)
+        put_back = (~detected) & df["review_id"].isin(overrides)
+        df = df[detected | put_back]
         n3 = len(df)
         report.append({"store": store, "collected": n0, "in_window": n1,
-                       "rated_1_to_3": n2, "english": n3, "dropped_non_english": n2 - n3})
+                       "rated_1_to_3": n2, "detector_dropped": int((~detected).sum()),
+                       "put_back_by_hand": int(put_back.sum()), "english": n3,
+                       "dropped_non_english": n2 - n3})
         parts.append(df)
     out = pd.concat(parts, ignore_index=True)
     out["date"] = out["date"].dt.strftime("%Y-%m-%d")

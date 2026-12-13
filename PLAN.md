@@ -73,6 +73,12 @@ DECISION (after the 403), in the owner's words: "a, go slower and fix the save b
 DECISION (Google Play countries), in the owner's words: "a, collect google play once". Collected with `country="us"`, `lang="en"`, labelled `us+ca` (not separable).
 - 2026-12-10: Google Play run complete, no refusals: 19,400 reviews, 18,731 in the 12-month window (5,922 rated 1 to 3). Collection stopped per app once a page passed the cutoff, so the share in the window is high by design. Flo is 13,200 of the 19,400.
 
+## 5c. Labelling log
+
+- 2026-12-13: language detection (owner: "okay on language detection"): lingua-language-detector; reviews under 20 characters kept as English. Owner chose to label all ("a, label all").
+- 2026-12-13: the detector dropped 154 reviews; Claude read all 154 and found 20 clearly English ones it had misread (e.g. "Impossible to cancel!"). Owner: "put back the English ones". They are listed in `lang_overrides.csv`. Hinglish and mixed-language reviews were not put back. Result: 7,528 reviews to label, 134 dropped as non-English.
+- 2026-12-13: after the first batch of 60, owner: "add the three new categories" → CODEBOOK v1.1 (`ux_navigation`, `ai_assistant`, `customer_support`). Batch 1 relabelled under v1.1.
+
 ## 6. Open issues
 
 - Network: `itunes.apple.com` and `play.google.com` were added to this project's cloud environment on 2026-12-08 for Step 2.
