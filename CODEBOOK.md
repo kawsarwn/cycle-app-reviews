@@ -1,6 +1,6 @@
 # CODEBOOK
 
-**Version:** v1.1 (approved by the owner, 2026-12-13: "approved, commit v1.1 and start labelling")
+**Version:** v1.2 (two owner rules added 2026-12-13, see Changelog). v1.1 was approved by the owner: "approved, commit v1.1 and start labelling".
 **Written:** 2026-12-08, from general product knowledge, before any review was downloaded or read.
 
 ## Rules
@@ -11,6 +11,11 @@
 - Non-English reviews are dropped before labelling (see PLAN.md §2). If the text is empty or has no clear complaint, use `other`.
 - Do not guess beyond the text.
 - If unsure between two categories, do not pick one: show the review and the two candidate categories to the owner, and the owner decides. Owner's words: "If you are unsure between two categories, show me them and I will decide." These reviews are marked `decided_by = owner` in labels.csv.
+
+## Owner rules for recurring cases (v1.2)
+
+- **Data lost after reinstalling the app or moving to a new phone** → `bugs_crashes`, not `pairing_sync`. Owner's words: "Data loss is bugs_crashes". (`pairing_sync` stays for data that fails to move between the device or another service and the app.)
+- **Flo's battery mascot "Flori"** → `ai_assistant` only when the reviewer mentions AI (e.g. "AI", "chatbot", "intelligence"); otherwise `ux_navigation`. Owner's words: "Flori ai_assistant only if AI mentioned". Mascot notifications still also get `notifications`.
 
 ## Categories
 
@@ -35,3 +40,4 @@
 - v0.1 (2026-12-08): first draft by Claude for owner review.
 - v1.0 (2026-12-08): non-English reviews dropped before labelling (follows PLAN.md §2); unsure cases go to the owner. Owner on the rest: "And that's it."
 - v1.1 (2026-12-13, approved): added `ux_navigation`, `ai_assistant`, `customer_support`, taken out of `other`. Reason: in the first labelled batch (60 Oura App Store reviews), many complaints about navigation, the AI assistant and support fell into `other`. Owner's words: "add the three new categories". Batch 1 is relabelled under v1.1 so every label uses one codebook version. Note for the README: this change was made after reading 60 reviews, so it is not fully independent of the data.
+- v1.2 (2026-12-13): two owner rules for recurring cases (data loss; Flori), added after about 1,330 reviews were labelled. Owner's words: "Data loss is bugs_crashes, Flori ai_assistant only if AI mentioned". Claude read this as option (c) of the question asked: `ai_assistant` when AI is mentioned, otherwise `ux_navigation`. Earlier labels were checked against both rules: 14 Flori labels moved from `ai_assistant` (13 to `ux_navigation`, 1 that was not about Flori to `notifications;prediction_accuracy`); no earlier data-loss label needed changing; 3 unsure reviews resolved by the owner as `bugs_crashes`. All labels now carry v1.2.

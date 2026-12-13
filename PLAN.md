@@ -78,6 +78,8 @@ DECISION (Google Play countries), in the owner's words: "a, collect google play 
 - 2026-12-13: language detection (owner: "okay on language detection"): lingua-language-detector; reviews under 20 characters kept as English. Owner chose to label all ("a, label all").
 - 2026-12-13: the detector dropped 154 reviews; Claude read all 154 and found 20 clearly English ones it had misread (e.g. "Impossible to cancel!"). Owner: "put back the English ones". They are listed in `lang_overrides.csv`. Hinglish and mixed-language reviews were not put back. Result: 7,528 reviews to label, 134 dropped as non-English.
 - 2026-12-13: after the first batch of 60, owner: "add the three new categories" → CODEBOOK v1.1 (`ux_navigation`, `ai_assistant`, `customer_support`). Batch 1 relabelled under v1.1.
+- 2026-12-13: after about 1,330 labels, owner on two recurring cases: "Data loss is bugs_crashes, Flori ai_assistant only if AI mentioned" → CODEBOOK v1.2. Earlier labels re-checked against both rules.
+- 2026-12-13: one batch of 90 (b013) was first saved without Claude re-reading the review text after a context reset. Those 90 labels were deleted and the batch was labelled again from the text.
 
 ## 6. Open issues
 

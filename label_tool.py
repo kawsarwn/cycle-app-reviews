@@ -3,6 +3,8 @@
     python label_tool.py next 100        # print the next 100 unlabelled reviews
     python label_tool.py add FILE        # append labels from FILE to data/labels.csv
     python label_tool.py status          # progress
+    python label_tool.py resolve ID CATS # owner's decision on an unsure review -> decided_by = owner
+    python label_tool.py relabel ID CATS # change a model label after a codebook rule change
 
 FILE lines:  review_id<TAB>labels
   labels = "cat1" or "cat1;cat2"            -> decided_by = model
@@ -15,7 +17,7 @@ import sys
 
 import pandas as pd
 
-CODEBOOK_VERSION = "v1.1"
+CODEBOOK_VERSION = "v1.2"
 CATEGORIES = {"pairing_sync", "prediction_accuracy", "trust_explanation", "notifications",
               "battery_hardware", "subscription_price", "privacy", "onboarding",
               "bugs_crashes", "ux_navigation", "ai_assistant", "customer_support",
@@ -91,6 +93,41 @@ def cmd_add(path):
     cmd_status()
 
 
+def check_cats(lab):
+    cats = lab.split(";")
+    if not 1 <= len(cats) <= 2 or not set(cats) <= CATEGORIES or len(set(cats)) != len(cats):
+        raise ValueError(f"bad labels {lab}")
+    return ";".join(cats)
+
+
+def cmd_resolve(rid, lab):
+    cats = check_cats(lab)
+    unsure = pd.read_csv(UNSURE, dtype=str)
+    if rid not in set(unsure["review_id"]):
+        raise ValueError(f"{rid} is not in {UNSURE}")
+    row = unsure[unsure["review_id"] == rid].iloc[0]
+    if not set(cats.split(";")) & {row["option_a"], row["option_b"]}:
+        raise ValueError(f"{cats} matches neither option for {rid}")
+    append(LABELS, LABEL_FIELDS, [{"review_id": rid, "categories": cats,
+                                   "codebook_version": CODEBOOK_VERSION, "decided_by": "owner"}])
+    unsure[unsure["review_id"] != rid].to_csv(UNSURE, index=False)
+    print(f"resolved {rid} -> {cats} (owner)")
+
+
+def cmd_relabel(rid, lab):
+    cats = check_cats(lab)
+    df = pd.read_csv(LABELS, dtype=str)
+    m = df["review_id"] == rid
+    if m.sum() != 1:
+        raise ValueError(f"{rid} not labelled once in {LABELS}")
+    if df.loc[m, "decided_by"].iloc[0] == "owner":
+        raise ValueError(f"{rid} was decided by the owner; not changed")
+    old = df.loc[m, "categories"].iloc[0]
+    df.loc[m, ["categories", "codebook_version"]] = [cats, CODEBOOK_VERSION]
+    df.to_csv(LABELS, index=False)
+    print(f"relabelled {rid}: {old} -> {cats}")
+
+
 def cmd_status():
     total = len(pd.read_csv(TO_LABEL, dtype=str))
     nl = len(pd.read_csv(LABELS, dtype=str)) if os.path.exists(LABELS) else 0
@@ -104,5 +141,9 @@ if __name__ == "__main__":
         cmd_next(int(sys.argv[2]))
     elif c == "add":
         cmd_add(sys.argv[2])
+    elif c == "resolve":
+        cmd_resolve(sys.argv[2], sys.argv[3])
+    elif c == "relabel":
+        cmd_relabel(sys.argv[2], sys.argv[3])
     else:
         cmd_status()
