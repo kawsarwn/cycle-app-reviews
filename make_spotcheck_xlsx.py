@@ -1,4 +1,8 @@
-"""Turn data/spotcheck.csv into data/spotcheck.xlsx with dropdown category columns.
+"""Turn data/spotcheck.csv into an .xlsx with dropdown category columns.
+
+Default: all rows -> data/spotcheck.xlsx.
+`python make_spotcheck_xlsx.py --first 200 --out data/humancheck.xlsx` writes only the
+first 200 rows of spotcheck.csv, in file order (the order random.Random(SEED).sample drew them).
 
 The owner picks up to two categories per review from dropdowns (cat_1, cat_2).
 Category names and meanings are read from CODEBOOK.md, so the lists always match it.
@@ -32,7 +36,7 @@ def read_owner_rules(codebook=ROOT / "CODEBOOK.md"):
     return [l[2:].replace("**", "") for l in block.splitlines() if l.startswith("- ")]
 
 
-def build(csv_path=ROOT / "data" / "spotcheck.csv", out=ROOT / "data" / "spotcheck.xlsx"):
+def build(csv_path=ROOT / "data" / "spotcheck.csv", out=ROOT / "data" / "spotcheck.xlsx", first=None):
     cats = read_categories()
     wb = Workbook()
 
@@ -41,6 +45,8 @@ def build(csv_path=ROOT / "data" / "spotcheck.csv", out=ROOT / "data" / "spotche
     ws.title = "Spotcheck"
     with open(csv_path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+    if first is not None:
+        rows = rows[:first]
     head = ["review_id", "app", "store", "rating", "title", "text", "cat_1", "cat_2", "owner_note"]
     ws.append(head)
     for r in rows:
@@ -90,6 +96,7 @@ def build(csv_path=ROOT / "data" / "spotcheck.csv", out=ROOT / "data" / "spotche
         ("  owner_note  optional, anything you want to flag.", False),
         ("Label what the reviewer complains about, not what they praise. No clear complaint: other.", False),
         ("The Categories tab explains each category. Do not look at labels.csv until you are done.", False),
+        ("Do this yourself: no AI tool, no copying from another file. A wrong answer of your own is worth more.", True),
         ("", False),
         ("Example (made up, not a row of the sample):", True),
         ("  text: 'Charged me after I cancelled and support never answered.'", False),
@@ -106,5 +113,10 @@ def build(csv_path=ROOT / "data" / "spotcheck.csv", out=ROOT / "data" / "spotche
 
 
 if __name__ == "__main__":
-    n, k = build()
-    print(f"{n} reviews, {k} categories -> data/spotcheck.xlsx")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--first", type=int, default=None, help="only the first N rows of spotcheck.csv")
+    ap.add_argument("--out", type=Path, default=ROOT / "data" / "spotcheck.xlsx")
+    a = ap.parse_args()
+    n, k = build(out=a.out, first=a.first)
+    print(f"{n} reviews, {k} categories -> {a.out}")
