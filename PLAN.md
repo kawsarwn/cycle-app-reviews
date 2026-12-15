@@ -129,6 +129,8 @@ customer_support         0     2     0   97.3%   0.00
 other                    5     6     2   90.4%   0.31
 ```
 How to use this result is still to be decided with the owner.
+DECISION (human check use), in the owner's words: "use the 73 with limits". The README reports the 73 as a human check of reviews the owner chose, not a random sample (longer and more about money than the skipped ones), and small.
+DECISION (minimum cases), in the owner's words: "10 is fine". A category gets a kappa only if the owner or the model used it at least 10 times in the 73; otherwise it is reported as "too few to judge". Result: `subscription_price` 0.70 and `prediction_accuracy` 0.65 (at or above 0.6), `bugs_crashes` 0.51 (low confidence), the other 10 categories too few to judge. `agreement.py` now reads `data/humancheck_filled.csv`.
 - 2026-12-13: labelling finished: 7,518 labelled (7,515 by Claude, 3 by the owner) + 10 waiting for the owner in `data/unsure.csv`.
 - 2026-12-13: batches b001 to b016 had been shown to Claude cut at about 230 to 300 characters. Claude re-read the rest of all 566 longer reviews from those batches and changed 14 labels where the end of the review added a second problem (e.g. support not answering, a paywall, an AI mention).
 - 2026-12-13: Claude had not been using `pairing_sync` for one Flo review about partner answers not reaching the partner; changed from `bugs_crashes` to `pairing_sync` (the codebook lists partner-app sync under `pairing_sync`).

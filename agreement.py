@@ -1,7 +1,11 @@
-"""Per-category agreement between the owner's blind spot check and the model's labels.
+"""Per-category agreement between the owner's human check and the model's labels.
 
+Human check: data/humancheck_filled.csv (73 of the 200 rows labelled by the owner; she chose
+which rows, so they are not a random sample; see PLAN.md).
 For each category: does the review carry it (yes/no) for owner and for model.
 Reports percent agreement, Cohen's kappa, and counts. Threshold from PLAN.md: kappa 0.6.
+Kappa is only judged where owner or model used the category at least MIN_CASES times;
+otherwise the category is "too few to judge".
 """
 import csv
 from pathlib import Path
@@ -10,6 +14,7 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).parent
 THRESHOLD = 0.6
+MIN_CASES = 10
 
 
 def cohen_kappa(a, b):
@@ -34,6 +39,17 @@ def read_owner(path=ROOT / "data" / "spotcheck_filled.xlsx"):
     return out
 
 
+def read_human(path=ROOT / "data" / "humancheck_filled.csv"):
+    """Rows the owner labelled (cat_1 filled); unlabelled rows are left out."""
+    out = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            cats = {c.strip() for c in (r["cat_1"], r["cat_2"]) if c and c.strip()}
+            if r["review_id"] and r["cat_1"].strip():
+                out[r["review_id"]] = cats
+    return out
+
+
 def read_model(path=ROOT / "data" / "labels.csv"):
     with open(path, newline="", encoding="utf-8") as f:
         return {r["review_id"]: set(r["categories"].split(";")) for r in csv.DictReader(f)}
@@ -47,17 +63,19 @@ def agreement(owner, model, categories):
         b = [c in model[i] for i in ids]
         po = sum(x == y for x, y in zip(a, b)) / len(ids)
         k = cohen_kappa(a, b)
+        enough = max(sum(a), sum(b)) >= MIN_CASES
+        status = "too few to judge" if not enough else ("ok" if k is not None and k >= THRESHOLD else "low confidence")
         rows.append({"category": c, "owner_n": sum(a), "model_n": sum(b),
                      "both_n": sum(x and y for x, y in zip(a, b)),
-                     "pct_agree": po, "kappa": k,
-                     "low_confidence": k is None or k < THRESHOLD})
+                     "pct_agree": po, "kappa": k, "status": status,
+                     "low_confidence": status != "ok"})
     return rows
 
 
 if __name__ == "__main__":
     import re
     cats = re.findall(r"^\| `([a-z_]+)` \|", (ROOT / "CODEBOOK.md").read_text(), re.M)
-    owner, model = read_owner(), read_model()
+    owner, model = read_human(), read_model()
     ids = sorted(owner)
     exact = sum(owner[i] == model[i] for i in ids)
     overlap = sum(bool(owner[i] & model[i]) for i in ids)
@@ -66,5 +84,6 @@ if __name__ == "__main__":
     print(f"{'category':20} {'owner':>5} {'model':>5} {'both':>5} {'agree':>7} {'kappa':>6}")
     for r in agreement(owner, model, cats):
         k = "n/a" if r["kappa"] is None else f"{r['kappa']:.2f}"
-        flag = "  LOW CONFIDENCE" if r["low_confidence"] else ""
-        print(f"{r['category']:20} {r['owner_n']:5} {r['model_n']:5} {r['both_n']:5} {r['pct_agree']:7.1%} {k:>6}{flag}")
+        if r["status"] == "too few to judge":
+            k = "-"
+        print(f"{r['category']:20} {r['owner_n']:5} {r['model_n']:5} {r['both_n']:5} {r['pct_agree']:7.1%} {k:>6}  {r['status']}")
