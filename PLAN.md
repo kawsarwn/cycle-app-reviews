@@ -85,6 +85,26 @@ DECISION (Google Play countries), in the owner's words: "a, collect google play 
 - 2026-12-15: owner confirmed Claude's reading of the Flori rule ("Flori reading is correct") and decided on the themes Claude listed inside `other` (age limits, straight-only partner mode, sexual content, missing condition options, can't edit period dates, too many updates, no offline use, abortion content): "no new categories". They stay in `other`; codebook stays v1.2.
 - 2026-12-15: owner on Claude's working rule for wearables (data missing with no stated cause → `pairing_sync`; device itself stops recording → `battery_hardware`): "keep the missing data rule". Added to CODEBOOK owner rules; labels already follow it.
 - 2026-12-15: owner resolved the last 10 unsure reviews: "1a 2b 3b 4a 5b 6b 7a 8a 9b 10b" (stored with `decided_by = owner`). All 7,528 reviews labelled: 7,515 by Claude, 13 by the owner. The spot-check pool (Claude's labels only) is unchanged.
+- 2026-12-15: owner returned the spot check (`data/spotcheck_filled.xlsx`, all 752 rows filled, all categories valid; 15 rows had the same category in cat_1 and cat_2, counted once). First-pass agreement by `agreement.py`, written here before anything else is decided:
+
+```
+reviews 752; identical label sets 377 (50.1%); share at least one category 516 (68.6%)
+category             owner model  both   agree  kappa
+pairing_sync            31    31    17   96.3%   0.53  LOW CONFIDENCE
+prediction_accuracy     52    67    32   92.7%   0.50  LOW CONFIDENCE
+trust_explanation        4     6     1   98.9%   0.19  LOW CONFIDENCE
+notifications           24   106    23   88.8%   0.32  LOW CONFIDENCE
+battery_hardware        19    24    11   97.2%   0.50  LOW CONFIDENCE
+subscription_price     441   300   283   76.7%   0.55  LOW CONFIDENCE
+privacy                  9    19     8   98.4%   0.56  LOW CONFIDENCE
+onboarding              20    49    15   94.8%   0.41  LOW CONFIDENCE
+bugs_crashes            49   109    40   89.6%   0.46  LOW CONFIDENCE
+ux_navigation           31    42    14   94.0%   0.35  LOW CONFIDENCE
+ai_assistant            11    21     5   97.1%   0.30  LOW CONFIDENCE
+customer_support        19    46    16   95.6%   0.47  LOW CONFIDENCE
+other                   65   152    64   88.2%   0.53  LOW CONFIDENCE
+```
+Every category is below the 0.6 threshold. Owner gave 2 categories on 23 reviews, the model on 220. The largest difference: the owner chose `subscription_price` on 158 reviews where the model did not; 85 of those 158 contain no word about money, paying, price, subscription or cancelling.
 - 2026-12-13: labelling finished: 7,518 labelled (7,515 by Claude, 3 by the owner) + 10 waiting for the owner in `data/unsure.csv`.
 - 2026-12-13: batches b001 to b016 had been shown to Claude cut at about 230 to 300 characters. Claude re-read the rest of all 566 longer reviews from those batches and changed 14 labels where the end of the review added a second problem (e.g. support not answering, a paywall, an AI mention).
 - 2026-12-13: Claude had not been using `pairing_sync` for one Flo review about partner answers not reaching the partner; changed from `bugs_crashes` to `pairing_sync` (the codebook lists partner-app sync under `pairing_sync`).

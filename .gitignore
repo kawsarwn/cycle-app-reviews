@@ -11,3 +11,4 @@ data/unsure.csv
 data/label_batches/
 data/spotcheck.csv
 data/spotcheck.xlsx
+data/spotcheck_filled.xlsx
