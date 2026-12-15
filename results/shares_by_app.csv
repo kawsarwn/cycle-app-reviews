@@ -1,0 +1,79 @@
+app,store,n_reviews,category,count,share,check_status
+clue,both,1359,pairing_sync,11,0.0081,too few to judge
+clue,both,1359,prediction_accuracy,73,0.0537,ok
+clue,both,1359,trust_explanation,3,0.0022,too few to judge
+clue,both,1359,notifications,436,0.3208,too few to judge
+clue,both,1359,battery_hardware,0,0.0000,too few to judge
+clue,both,1359,subscription_price,472,0.3473,ok
+clue,both,1359,privacy,38,0.0280,too few to judge
+clue,both,1359,onboarding,57,0.0419,too few to judge
+clue,both,1359,bugs_crashes,115,0.0846,low confidence
+clue,both,1359,ux_navigation,98,0.0721,too few to judge
+clue,both,1359,ai_assistant,13,0.0096,too few to judge
+clue,both,1359,customer_support,37,0.0272,too few to judge
+clue,both,1359,other,332,0.2443,too few to judge
+flo,both,3801,pairing_sync,12,0.0032,too few to judge
+flo,both,3801,prediction_accuracy,208,0.0547,ok
+flo,both,3801,trust_explanation,1,0.0003,too few to judge
+flo,both,3801,notifications,587,0.1544,too few to judge
+flo,both,3801,battery_hardware,0,0.0000,too few to judge
+flo,both,3801,subscription_price,1754,0.4615,ok
+flo,both,3801,privacy,126,0.0331,too few to judge
+flo,both,3801,onboarding,323,0.0850,too few to judge
+flo,both,3801,bugs_crashes,445,0.1171,low confidence
+flo,both,3801,ux_navigation,134,0.0353,too few to judge
+flo,both,3801,ai_assistant,35,0.0092,too few to judge
+flo,both,3801,customer_support,124,0.0326,too few to judge
+flo,both,3801,other,984,0.2589,too few to judge
+lively,both,303,pairing_sync,6,0.0198,too few to judge
+lively,both,303,prediction_accuracy,9,0.0297,ok
+lively,both,303,trust_explanation,1,0.0033,too few to judge
+lively,both,303,notifications,11,0.0363,too few to judge
+lively,both,303,battery_hardware,0,0.0000,too few to judge
+lively,both,303,subscription_price,181,0.5974,ok
+lively,both,303,privacy,2,0.0066,too few to judge
+lively,both,303,onboarding,52,0.1716,too few to judge
+lively,both,303,bugs_crashes,62,0.2046,low confidence
+lively,both,303,ux_navigation,11,0.0363,too few to judge
+lively,both,303,ai_assistant,4,0.0132,too few to judge
+lively,both,303,customer_support,12,0.0396,too few to judge
+lively,both,303,other,47,0.1551,too few to judge
+natural_cycles,both,280,pairing_sync,28,0.1000,too few to judge
+natural_cycles,both,280,prediction_accuracy,55,0.1964,ok
+natural_cycles,both,280,trust_explanation,11,0.0393,too few to judge
+natural_cycles,both,280,notifications,4,0.0143,too few to judge
+natural_cycles,both,280,battery_hardware,9,0.0321,too few to judge
+natural_cycles,both,280,subscription_price,157,0.5607,ok
+natural_cycles,both,280,privacy,9,0.0321,too few to judge
+natural_cycles,both,280,onboarding,20,0.0714,too few to judge
+natural_cycles,both,280,bugs_crashes,15,0.0536,low confidence
+natural_cycles,both,280,ux_navigation,19,0.0679,too few to judge
+natural_cycles,both,280,ai_assistant,8,0.0286,too few to judge
+natural_cycles,both,280,customer_support,24,0.0857,too few to judge
+natural_cycles,both,280,other,42,0.1500,too few to judge
+oura,both,1117,pairing_sync,212,0.1898,too few to judge
+oura,both,1117,prediction_accuracy,214,0.1916,ok
+oura,both,1117,trust_explanation,26,0.0233,too few to judge
+oura,both,1117,notifications,25,0.0224,too few to judge
+oura,both,1117,battery_hardware,205,0.1835,too few to judge
+oura,both,1117,subscription_price,130,0.1164,ok
+oura,both,1117,privacy,16,0.0143,too few to judge
+oura,both,1117,onboarding,21,0.0188,too few to judge
+oura,both,1117,bugs_crashes,281,0.2516,low confidence
+oura,both,1117,ux_navigation,95,0.0850,too few to judge
+oura,both,1117,ai_assistant,24,0.0215,too few to judge
+oura,both,1117,customer_support,120,0.1074,too few to judge
+oura,both,1117,other,164,0.1468,too few to judge
+whoop,both,668,pairing_sync,63,0.0943,too few to judge
+whoop,both,668,prediction_accuracy,141,0.2111,ok
+whoop,both,668,trust_explanation,23,0.0344,too few to judge
+whoop,both,668,notifications,38,0.0569,too few to judge
+whoop,both,668,battery_hardware,39,0.0584,too few to judge
+whoop,both,668,subscription_price,146,0.2186,ok
+whoop,both,668,privacy,7,0.0105,too few to judge
+whoop,both,668,onboarding,16,0.0240,too few to judge
+whoop,both,668,bugs_crashes,136,0.2036,low confidence
+whoop,both,668,ux_navigation,85,0.1272,too few to judge
+whoop,both,668,ai_assistant,66,0.0988,too few to judge
+whoop,both,668,customer_support,92,0.1377,too few to judge
+whoop,both,668,other,96,0.1437,too few to judge

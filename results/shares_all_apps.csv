@@ -1,0 +1,14 @@
+app,store,n_reviews,category,count,share,check_status
+all,both,7528,pairing_sync,332,0.0441,too few to judge
+all,both,7528,prediction_accuracy,700,0.0930,ok
+all,both,7528,trust_explanation,65,0.0086,too few to judge
+all,both,7528,notifications,1101,0.1463,too few to judge
+all,both,7528,battery_hardware,253,0.0336,too few to judge
+all,both,7528,subscription_price,2840,0.3773,ok
+all,both,7528,privacy,198,0.0263,too few to judge
+all,both,7528,onboarding,489,0.0650,too few to judge
+all,both,7528,bugs_crashes,1054,0.1400,low confidence
+all,both,7528,ux_navigation,442,0.0587,too few to judge
+all,both,7528,ai_assistant,150,0.0199,too few to judge
+all,both,7528,customer_support,409,0.0543,too few to judge
+all,both,7528,other,1665,0.2212,too few to judge

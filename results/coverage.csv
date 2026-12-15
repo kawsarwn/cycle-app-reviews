@@ -1,0 +1,13 @@
+app,store,n_reviews,earliest,latest
+clue,apple,325,2025-12-10,2026-12-08
+clue,play,1034,2025-12-11,2026-12-09
+flo,apple,569,2026-01-31,2026-12-09
+flo,play,3232,2025-12-11,2026-12-09
+lively,apple,68,2026-01-05,2026-12-09
+lively,play,235,2025-12-12,2026-12-08
+natural_cycles,apple,190,2025-12-10,2026-12-09
+natural_cycles,play,90,2025-12-12,2026-11-26
+oura,apple,305,2026-01-10,2026-12-09
+oura,play,812,2025-12-11,2026-12-08
+whoop,apple,221,2025-12-20,2026-12-08
+whoop,play,447,2025-12-11,2026-12-05

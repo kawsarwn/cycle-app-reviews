@@ -2,7 +2,7 @@
 
 **Question.** What problems hurt people who use cycle-tracking and wearable apps most, by app and by category?
 
-**Status:** DRAFT, Step 1. Nothing collected yet. Every `DECISION` line below is filled in with the owner's own words before it is final.
+**Status:** Step 4 (analysis). Every `DECISION` line below is in the owner's own words.
 
 ## 1. Apps
 
@@ -60,7 +60,7 @@ DECISION (spot-check format, 2026-12-15), in the owner's words: "add category op
 
 ## 5. Steps
 
-1. PLAN.md + CODEBOOK.md + .gitignore committed before any review is downloaded. ← we are here
+1. PLAN.md + CODEBOOK.md + .gitignore committed before any review is downloaded.
 2. Collection: Apple customer-reviews RSS feed; `google-play-scraper` for Google Play. Respect rate limits; if a source refuses or limits us, stop and report. Drop reviewer names on load. Keep: review id, app, store, date, rating, title, text. Raw data in `data/raw/` (gitignored).
 3. Labelling of 1 to 3 star reviews in batches → `data/labels.csv` (gitignored; columns: review id, categories, codebook version, decided_by). Then `spotcheck.csv`.
 4. Analysis after the spot check: share of negative reviews per category per app, with counts; agreement per category; `run_all.py` reproduces every README number; pytest on small fake data; README.
@@ -131,6 +131,8 @@ other                    5     6     2   90.4%   0.31
 How to use this result is still to be decided with the owner.
 DECISION (human check use), in the owner's words: "use the 73 with limits". The README reports the 73 as a human check of reviews the owner chose, not a random sample (longer and more about money than the skipped ones), and small.
 DECISION (minimum cases), in the owner's words: "10 is fine". A category gets a kappa only if the owner or the model used it at least 10 times in the 73; otherwise it is reported as "too few to judge". Result: `subscription_price` 0.70 and `prediction_accuracy` 0.65 (at or above 0.6), `bugs_crashes` 0.51 (low confidence), the other 10 categories too few to judge. `agreement.py` now reads `data/humancheck_filled.csv`.
+DECISION (Step 4 analysis), in the owner's words: "1a 2a 3a 4a". (1a) Share = the share of an app's 1 to 3 star English reviews that carry the category. (2a) A review with two categories counts in both, so an app's shares can add up to more than 100%. (3a) App Store and Google Play are pooled per app for the main result, with a per-store table beside it. (4a) The main table shows all 13 categories, each marked with its human-check status: confirmed (kappa 0.6 or above), low confidence, or too few to judge.
+- 2026-12-15: `analysis.py` and `run_all.py` written; `run_all.py` reproduces every README number and writes aggregate tables (counts only, no review text) to `results/`, which is committed. Funnel matches the collection log: 23,840 collected, 22,000 in the window, 7,662 rated 1 to 3, 7,528 labelled, 134 non-English. `pytest` (8 tests, made-up data) passes. README drafted; the "All apps" column is not yet approved by the owner.
 - 2026-12-13: labelling finished: 7,518 labelled (7,515 by Claude, 3 by the owner) + 10 waiting for the owner in `data/unsure.csv`.
 - 2026-12-13: batches b001 to b016 had been shown to Claude cut at about 230 to 300 characters. Claude re-read the rest of all 566 longer reviews from those batches and changed 14 labels where the end of the review added a second problem (e.g. support not answering, a paywall, an AI mention).
 - 2026-12-13: Claude had not been using `pairing_sync` for one Flo review about partner answers not reaching the partner; changed from `bugs_crashes` to `pairing_sync` (the codebook lists partner-app sync under `pairing_sync`).
