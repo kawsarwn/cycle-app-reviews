@@ -105,6 +105,7 @@ customer_support        19    46    16   95.6%   0.47  LOW CONFIDENCE
 other                   65   152    64   88.2%   0.53  LOW CONFIDENCE
 ```
 Every category is below the 0.6 threshold. Owner gave 2 categories on 23 reviews, the model on 220. The largest difference: the owner chose `subscription_price` on 158 reviews where the model did not; 85 of those 158 contain no word about money, paying, price, subscription or cancelling.
+- 2026-12-15: owner chose option (b), in the owner's words: "send me my subscription_price labels to re-check". `make_recheck_xlsx.py` writes the 441 spot-check reviews where the owner chose `subscription_price` (selected by the owner's labels only, not the model's, so the re-check stays blind) to `data/recheck_subscription.xlsx`, with the owner's first answers pre-filled. The first-pass file and numbers above are kept; agreement will be reported for both passes.
 - 2026-12-13: labelling finished: 7,518 labelled (7,515 by Claude, 3 by the owner) + 10 waiting for the owner in `data/unsure.csv`.
 - 2026-12-13: batches b001 to b016 had been shown to Claude cut at about 230 to 300 characters. Claude re-read the rest of all 566 longer reviews from those batches and changed 14 labels where the end of the review added a second problem (e.g. support not answering, a paywall, an AI mention).
 - 2026-12-13: Claude had not been using `pairing_sync` for one Flo review about partner answers not reaching the partner; changed from `bugs_crashes` to `pairing_sync` (the codebook lists partner-app sync under `pairing_sync`).
