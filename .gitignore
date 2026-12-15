@@ -14,3 +14,4 @@ data/spotcheck.xlsx
 data/spotcheck_filled.xlsx
 data/recheck_subscription*.xlsx
 data/humancheck*.xlsx
+data/humancheck*.csv

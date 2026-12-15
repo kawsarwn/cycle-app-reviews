@@ -109,6 +109,26 @@ Every category is below the 0.6 threshold. Owner gave 2 categories on 23 reviews
 - 2026-12-15: the re-check came back (`data/recheck_subscription_checked.xlsx`): same 441 ids and text, all categories valid, 85 rows changed, plus an added "Recheck record" sheet and 56 notes the owner had not been asked for. Claude asked who made the changes. Owner: "i made another ai tool to do it.." and then "the first check was ai too".
 - CORRECTION (2026-12-15): both the first pass (752 rows) and the re-check were filled in by another AI tool, not by the owner. Every agreement number above compares Claude with another AI. None of it is a human check and none of it goes in the README as one. The two files stay gitignored in `data/` as a record. For the record only (AI vs AI, after the AI re-check): identical label sets 429 of 752 (57.0%), at least one shared category 586 (77.9%), 7 of 13 categories at kappa 0.6 or above. Not affected: the owner's codebook rules, "no new categories", and the 10 unsure reviews, which the owner typed in this chat.
 DECISION (human check), in the owner's words: "human check with the first 200 reviews". The human check is the first 200 rows of `data/spotcheck.csv` in file order, which are the first 200 reviews `random.Random(20261213).sample` drew, so the sample is still random and reproducible. Built with `python make_spotcheck_xlsx.py --first 200 --out data/humancheck.xlsx` (gitignored): flo 91, clue 33, oura 32, whoop 27, natural_cycles 10, lively 7. The owner labels it herself, with no AI tool. Kappa threshold stays 0.6. With 200 reviews, rare categories appear only a few times, so their kappa says little; how to report those is still to be decided with the owner.
+- 2026-12-15: the first upload of `humancheck.xlsx` was byte-identical to the blank file (nothing filled in). The owner then uploaded `humancheck.numbers` ("i did as much as i can this is all u have"), read with `numbers-parser` and saved as `data/humancheck_filled.csv` (gitignored). Same 200 ids in the same order; all categories valid; 73 rows labelled, 8 with a cat_2, 3 notes. The 73 are not the first 73: the owner chose which rows to do (per 25-row block: 24, 12, 11, 7, 2, 6, 9, 2). Labelled reviews are longer (median 242 characters vs 150 for skipped ones), and Claude had put `subscription_price` on 49% of them vs 28% of the skipped ones. So the 73 are not a random sample. Agreement by `agreement.py` logic on the 73, written here before anything else is decided:
+
+```
+reviews 73; identical label sets 31 (42.5%); share at least one category 56 (76.7%)
+category             owner model  both   agree  kappa
+pairing_sync             4     3     3   98.6%   0.85
+prediction_accuracy     10    10     7   91.8%   0.65
+trust_explanation        6     2     0   89.0%  -0.04
+notifications            1     9     1   89.0%   0.18
+battery_hardware         5     4     2   93.2%   0.41
+subscription_price      37    36    31   84.9%   0.70
+privacy                  0     0     0  100.0%    n/a
+onboarding               1     6     1   93.2%   0.27
+bugs_crashes             8    16     7   86.3%   0.51
+ux_navigation            3     3     2   97.3%   0.65
+ai_assistant             1     3     0   94.5%  -0.02
+customer_support         0     2     0   97.3%   0.00
+other                    5     6     2   90.4%   0.31
+```
+How to use this result is still to be decided with the owner.
 - 2026-12-13: labelling finished: 7,518 labelled (7,515 by Claude, 3 by the owner) + 10 waiting for the owner in `data/unsure.csv`.
 - 2026-12-13: batches b001 to b016 had been shown to Claude cut at about 230 to 300 characters. Claude re-read the rest of all 566 longer reviews from those batches and changed 14 labels where the end of the review added a second problem (e.g. support not answering, a paywall, an AI mention).
 - 2026-12-13: Claude had not been using `pairing_sync` for one Flo review about partner answers not reaching the partner; changed from `bugs_crashes` to `pairing_sync` (the codebook lists partner-app sync under `pairing_sync`).
