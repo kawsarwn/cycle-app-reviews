@@ -56,6 +56,7 @@ DECISION (threshold), in the owner's words: "we can go through the spot check la
 DECISION (threshold, 2026-12-15), in the owner's words: "0.6 is fine". A category whose Cohen's kappa is below 0.6 is reported as low-confidence. Set before the owner has opened `data/spotcheck.csv`.
 DECISION (owner-decided reviews in the spot check), in the owner's words: "a, leave them out." Reviews with `decided_by = owner` are excluded from the spot-check draw.
 Seed: `20261213` (today's date, set 2026-12-13 before the draw). Pool: every row of `data/labels.csv` with `decided_by = model` at draw time (7,515). Sample: 10%, rounded half up = 752 reviews, drawn by `make_spotcheck.py` with Python `random.Random(20261213).sample` over the pool sorted by review id. File: `data/spotcheck.csv` (gitignored, holds review text). Columns: review id, app, store, rating, title, text, and empty `owner_categories` / `owner_note` for the owner to fill. No model labels in the file.
+DECISION (spot-check format, 2026-12-15), in the owner's words: "add category options so I dont have to write it down each time". `make_spotcheck_xlsx.py` turns the same 752 rows (same order) into `data/spotcheck.xlsx` (gitignored) with dropdowns `cat_1` (required) and `cat_2` (optional), filled from the CODEBOOK category list. The owner returns this file; `cat_1;cat_2` is the owner's label.
 
 ## 5. Steps
 
