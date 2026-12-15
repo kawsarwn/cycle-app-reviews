@@ -53,6 +53,7 @@ DECISION (codebook edits), in the owner's words: "If you are unsure between two 
 
 DECISION (agreement measure), in the owner's words: "okay, on question 4" (agreed to Claude's suggestion: percent agreement plus Cohen's kappa, per category).
 DECISION (threshold), in the owner's words: "we can go through the spot check later". Claude suggested kappa 0.6. The threshold is written here **before** the two label sets are compared, so it can't be chosen to fit the result.
+DECISION (threshold, 2026-12-15), in the owner's words: "0.6 is fine". A category whose Cohen's kappa is below 0.6 is reported as low-confidence. Set before the owner has opened `data/spotcheck.csv`.
 DECISION (owner-decided reviews in the spot check), in the owner's words: "a, leave them out." Reviews with `decided_by = owner` are excluded from the spot-check draw.
 Seed: `20261213` (today's date, set 2026-12-13 before the draw). Pool: every row of `data/labels.csv` with `decided_by = model` at draw time (7,515). Sample: 10%, rounded half up = 752 reviews, drawn by `make_spotcheck.py` with Python `random.Random(20261213).sample` over the pool sorted by review id. File: `data/spotcheck.csv` (gitignored, holds review text). Columns: review id, app, store, rating, title, text, and empty `owner_categories` / `owner_note` for the owner to fill. No model labels in the file.
 
@@ -80,6 +81,7 @@ DECISION (Google Play countries), in the owner's words: "a, collect google play 
 - 2026-12-13: after the first batch of 60, owner: "add the three new categories" → CODEBOOK v1.1 (`ux_navigation`, `ai_assistant`, `customer_support`). Batch 1 relabelled under v1.1.
 - 2026-12-13: after about 1,330 labels, owner on two recurring cases: "Data loss is bugs_crashes, Flori ai_assistant only if AI mentioned" → CODEBOOK v1.2. Earlier labels re-checked against both rules.
 - 2026-12-13: one batch of 90 (b013) was first saved without Claude re-reading the review text after a context reset. Those 90 labels were deleted and the batch was labelled again from the text.
+- 2026-12-15: owner confirmed Claude's reading of the Flori rule ("Flori reading is correct") and decided on the themes Claude listed inside `other` (age limits, straight-only partner mode, sexual content, missing condition options, can't edit period dates, too many updates, no offline use, abortion content): "no new categories". They stay in `other`; codebook stays v1.2.
 - 2026-12-13: labelling finished: 7,518 labelled (7,515 by Claude, 3 by the owner) + 10 waiting for the owner in `data/unsure.csv`.
 - 2026-12-13: batches b001 to b016 had been shown to Claude cut at about 230 to 300 characters. Claude re-read the rest of all 566 longer reviews from those batches and changed 14 labels where the end of the review added a second problem (e.g. support not answering, a paywall, an AI mention).
 - 2026-12-13: Claude had not been using `pairing_sync` for one Flo review about partner answers not reaching the partner; changed from `bugs_crashes` to `pairing_sync` (the codebook lists partner-app sync under `pairing_sync`).
