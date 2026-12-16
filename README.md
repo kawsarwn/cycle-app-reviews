@@ -1,25 +1,23 @@
 # What hurts people who use cycle-tracking and wearable apps?
 
-I read what people complain about in their 1 to 3 star reviews of six apps, and counted which problems come up most, by app and by category.
+I read the 1 to 3 star reviews of six cycle-tracking and wearable apps and counted which problems come up most, per app and per category.
 
 **Apps:** Flo, Clue, Natural Cycles, Lively (cycle apps); Oura and WHOOP (wearables).
 **Data:** App Store (US and Canada) and Google Play (English), reviews from 10 Dec 2025 to 9 Dec 2026.
-**Size:** 23,840 reviews collected; 7,528 English reviews rated 1 to 3 stars were labelled.
+**Size:** I collected 23,840 reviews and labelled the 7,528 that are in English and rated 1 to 3 stars.
 
 ## Main findings
 
-- **Price and paywalls are the biggest complaint for the cycle apps.** `subscription_price` is in 60% of Lively's negative reviews, 56% of Natural Cycles', 46% of Flo's and 35% of Clue's. This category passed the human check (kappa 0.70).
-- **The wearables have a different problem mix.** For Oura, the top categories are `bugs_crashes` (25%), `prediction_accuracy` (19%), `pairing_sync` (19%) and `battery_hardware` (18%). WHOOP is spread out: `subscription_price` 22%, `prediction_accuracy` 21%, `bugs_crashes` 20%.
-- **Wrong predictions and scores come up about four times as often for Natural Cycles, Oura and WHOOP as for Flo and Clue.** `prediction_accuracy` is about 20% for the first three and about 5% for Flo and Clue. This category passed the human check (kappa 0.65).
-- **WHOOP stands out on its AI assistant:** `ai_assistant` is 10% of its negative reviews, against 3% or less for the other apps. (Too few cases in the human check to confirm the category.)
+- **Cycle-app users complain most about price and paywalls.** `subscription_price` appears in 60% of Lively's negative reviews, 56% of Natural Cycles', 46% of Flo's and 35% of Clue's. My human check confirmed this category (kappa 0.70).
+- **Oura reviewers write about the device failing more than about price.** Their top categories: `bugs_crashes` 25%, `prediction_accuracy` 19%, `pairing_sync` 19%, `battery_hardware` 18%. Price comes up in 12%. WHOOP reviewers split three ways: `subscription_price` 22%, `prediction_accuracy` 21%, `bugs_crashes` 20%.
+- **Natural Cycles, Oura and WHOOP get about four times as many wrong-prediction complaints as Flo and Clue.** `prediction_accuracy` sits near 20% for those three and near 5% for Flo and Clue. My human check confirmed this category (kappa 0.65).
+- **WHOOP's AI assistant draws 10% of its negative reviews.** No other app goes above 3% on `ai_assistant`. My human check had too few cases to confirm this category.
 
-Read the "Human check" column before trusting a row. Only two categories are confirmed.
+Check the "Human check" column before you trust a row. Two categories are confirmed.
 
 ## Share of negative reviews per category
 
-Each cell: share of that app's negative reviews (1 to 3 stars, English) that mention the problem, with the count in brackets.
-A review can have up to two categories and then counts in both, so a column adds up to more than 100%.
-App Store and Google Play are combined.
+Each cell shows the share of that app's negative reviews (1 to 3 stars, English) that mention the problem, with the count in brackets. A review with two categories counts in both, so a column can add up to more than 100%. The table combines App Store and Google Play.
 
 | Category | Human check | Flo | Clue | Oura | WHOOP | Lively | Natural Cycles | All apps |
 |---|---|---|---|---|---|---|---|---|
@@ -38,8 +36,7 @@ App Store and Google Play are combined.
 | `other` | too few to judge | 26% (984) | 24% (332) | 15% (164) | 14% (96) | 16% (47) | 15% (42) | 22% (1,665) |
 | **Negative reviews** | | 3,801 | 1,359 | 1,117 | 668 | 303 | 280 | 7,528 |
 
-"All apps" puts every review together, so Flo (half of all negative reviews) weighs most.
-Full tables, including App Store and Google Play separately: [`results/`](results/).
+The "All apps" column pools every review, so Flo, with half of all negative reviews, weighs most. [`results/`](results/) holds the full tables, including each store on its own.
 
 Negative reviews per store:
 
@@ -52,43 +49,45 @@ Negative reviews per store:
 | Lively | 68 | 235 |
 | Natural Cycles | 190 | 90 |
 
-## How it was done
+## How I did it
 
-1. **Collect.** Apple's public review feed (US and Canada) and the `google-play-scraper` package, with pauses between requests. Reviewer names were dropped on load. Only review id, app, store, date, rating, title and text were kept.
-2. **Filter.** Reviews from the last 12 months, rated 1 to 3 stars (3 stars count as negative), in English. 134 non-English reviews were dropped.
-3. **Codebook.** 13 categories, written before any review was read and adjusted by the project owner during labelling. See [CODEBOOK.md](CODEBOOK.md).
-4. **Label.** Every review got one or two categories. 7,515 labels were made by an AI model (Claude). The project owner decided the 13 reviews the model was unsure about.
-5. **Human check.** The owner labelled reviews from a random sample herself, without seeing the model's labels. Agreement per category was measured with Cohen's kappa. A category counts as **confirmed** at kappa 0.6 or above, and needs at least 10 cases to be judged at all.
+I built this project with Claude, an AI model. Claude wrote the scripts and made most of the labels; I made the decisions and did the human check.
 
-Every step and decision is logged in [PLAN.md](PLAN.md), with the owner's decisions in her own words.
+1. **Collect.** I pulled reviews from Apple's public review feed (US and Canada) and with the `google-play-scraper` package, pausing between requests. I dropped reviewer names on load and kept only review id, app, store, date, rating, title and text.
+2. **Filter.** I kept reviews from the last 12 months, rated 1 to 3 stars (3 stars count as negative), in English. That removed 134 non-English reviews.
+3. **Codebook.** Claude drafted 13 categories before reading any review, and I adjusted them during labelling. See [CODEBOOK.md](CODEBOOK.md).
+4. **Label.** Claude gave each review one or two categories: 7,515 reviews in all. I decided the 13 reviews it was unsure about.
+5. **Human check.** I labelled reviews from a random sample myself, without seeing Claude's labels, and measured agreement per category with Cohen's kappa. A category counts as **confirmed** at kappa 0.6 or above, and needs at least 10 cases before I judge it.
+
+[PLAN.md](PLAN.md) logs every step and decision, with my decisions in my own words.
 
 ## Human check
 
-The owner labelled 73 reviews by hand. The model and the owner gave exactly the same categories on 31 of them (42.5%), and shared at least one category on 56 (76.7%).
+I labelled 73 reviews by hand. Claude and I gave the same categories on 31 of them (42.5%) and shared at least one category on 56 (76.7%).
 
-| Category | Owner | Model | Both | Kappa | Result |
+| Category | Me | Claude | Both | Kappa | Result |
 |---|---|---|---|---|---|
 | `subscription_price` | 37 | 36 | 31 | 0.70 | confirmed |
 | `prediction_accuracy` | 10 | 10 | 7 | 0.65 | confirmed |
-| `bugs_crashes` | 8 | 16 | 7 | 0.51 | low confidence: the model uses it about twice as often |
+| `bugs_crashes` | 8 | 16 | 7 | 0.51 | low confidence: Claude uses it twice as often |
 | the other 10 categories | | | | | too few to judge (under 10 cases) |
 
-One clear warning sign: in the 73, the owner chose `notifications` once and the model nine times. The model also tagged upsell pop-ups as `notifications`. So the high `notifications` shares for Clue and Flo are probably too high.
+Watch the `notifications` numbers. In the 73, I chose `notifications` once and Claude chose it nine times. Claude also tagged upsell pop-ups as `notifications`. I expect the Clue and Flo shares run too high.
 
 ## Limits
 
-- **Reviews are self-selected and skew negative.** They show what people complain about, not how common a problem is among all users.
-- **Most labels come from an AI model.** Only 2 of 13 categories were confirmed by a human, and the check was small.
-- **The human check is small and not random.** It covers 73 of a random 200. The owner chose which of the 200 to label, and her 73 are longer and more about money than the ones she skipped.
-- **An earlier "spot check" was not a human check.** Both earlier passes were filled in by another AI tool. They are kept in PLAN.md as a record and are not used here.
-- **The App Store feed is capped.** Apple returns at most 500 recent reviews per country, so for busy apps the App Store part covers less than 12 months (for Flo, the earliest negative App Store review in the data is from 31 January 2026; see `results/coverage.csv`). Google Play covers the full year and is most of the data.
-- **Google Play is not split by country.** It returned the same English reviews for the US and Canada, so it was collected once.
-- **The sample is uneven.** Flo has 3,801 negative reviews; Natural Cycles has 280 and Lively 303.
-- **Only English.**
+- **Reviews are self-selected and skew negative.** They show what people complain about, not how common problems are among all users.
+- **An AI model made most labels.** A human confirmed 2 of 13 categories, on a small check.
+- **The human check is small and not random.** I labelled 73 of a random 200 and chose which ones. My 73 are longer and more about money than the ones I skipped.
+- **The earlier "spot check" doesn't count.** Another AI tool filled in both earlier passes. PLAN.md keeps them as a record; this README doesn't use them.
+- **Apple caps its feed.** It returns at most 500 recent reviews per country, so for busy apps the App Store data covers less than 12 months. For Flo, the earliest negative App Store review dates from 31 January 2026 (see `results/coverage.csv`). Google Play covers the full year and supplies most of the data.
+- **Google Play doesn't split by country.** It returned the same English reviews for the US and Canada, so I collected it once.
+- **The apps differ in size.** Flo has 3,801 negative reviews; Lively has 303 and Natural Cycles 280.
+- **English only.**
 
 ## Reproduce
 
-The raw reviews and labels are not in this repository (they hold review text). With them in `data/`:
+This repository leaves out the raw reviews and labels because they contain review text. With them in `data/`:
 
 ```bash
 pip install openpyxl pytest
