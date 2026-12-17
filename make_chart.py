@@ -62,15 +62,17 @@ def draw(src=ROOT / "results" / "shares_by_app.csv", out=ROOT / "results" / "top
         ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.0f}%"))
     for ax in axes[1]:
         ax.set_xlabel("share of the app's negative reviews (1 to 3 stars)")
-    fig.suptitle("Top 5 problems per app in negative reviews", x=0.01, ha="left",
-                 fontsize=14, fontweight="bold", color=TEXT)
+    fig.suptitle("Cycle-app reviewers complain most about price; Oura's about the app and ring not working",
+                 x=0.01, y=0.99, ha="left", fontsize=14, fontweight="bold", color=TEXT)
+    fig.text(0.01, 0.915, "Top 5 problems per app, as a share of its negative reviews (1 to 3 stars)",
+             ha="left", fontsize=10.5, color=TEXT2)
     fig.legend(handles=[Patch(facecolor=BLUE, edgecolor=BLUE, label="confirmed by human check"),
                         Patch(facecolor=LIGHT, edgecolor=BLUE, hatch="////",
                               label="not confirmed (low confidence or too few to judge)")],
-               loc="upper right", ncol=2, frameon=False, fontsize=9.5)
+               loc="upper right", bbox_to_anchor=(0.995, 0.935), ncol=2, frameon=False, fontsize=9.5)
     fig.text(0.01, 0.005, "A review can have two problems, so shares can add up to more than 100%. "
              "\"other\" left out. App Store and Google Play combined.", fontsize=8.5, color=TEXT2)
-    fig.tight_layout(rect=(0, 0.03, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.03, 1, 0.89))
     fig.savefig(out, dpi=200, facecolor="white")
     plt.close(fig)
     return out

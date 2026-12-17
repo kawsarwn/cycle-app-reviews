@@ -15,7 +15,7 @@ I read the 1 to 3 star reviews of six cycle-tracking and wearable apps and count
 
 Check the "Human check" column before you trust a row. Two categories are confirmed.
 
-![Top 5 problems per app in negative reviews. Solid bars are confirmed by the human check; hatched bars are not.](results/top_problems.png)
+![Cycle-app reviewers complain most about price; Oura's about the app and ring not working. Top 5 problems per app. Solid bars are confirmed by the human check; hatched bars are not.](results/top_problems.png)
 
 ## Share of negative reviews per category
 
