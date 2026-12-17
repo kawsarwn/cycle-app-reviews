@@ -24,7 +24,7 @@ Each cell shows the share of that app's negative reviews (1 to 3 stars, English)
 | Category | Human check | Flo | Clue | Oura | WHOOP | Lively | Natural Cycles | All apps |
 |---|---|---|---|---|---|---|---|---|
 | `pairing_sync` | too few to judge | <1% (12) | 1% (11) | 19% (212) | 9% (63) | 2% (6) | 10% (28) | 4% (332) |
-| `prediction_accuracy` | confirmed | 5% (208) | 5% (73) | 19% (214) | 21% (141) | 3% (9) | 20% (55) | 9% (700) |
+| `prediction_accuracy` | confirmed, but weak | 5% (208) | 5% (73) | 19% (214) | 21% (141) | 3% (9) | 20% (55) | 9% (700) |
 | `trust_explanation` | too few to judge | <1% (1) | <1% (3) | 2% (26) | 3% (23) | <1% (1) | 4% (11) | 1% (65) |
 | `notifications` | too few to judge | 15% (587) | 32% (436) | 2% (25) | 6% (38) | 4% (11) | 1% (4) | 15% (1,101) |
 | `battery_hardware` | too few to judge | 0% (0) | 0% (0) | 18% (205) | 6% (39) | 0% (0) | 3% (9) | 3% (253) |
