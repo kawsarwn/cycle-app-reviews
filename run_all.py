@@ -11,6 +11,7 @@ from pathlib import Path
 
 import agreement
 from analysis import category_shares, funnel, top_categories
+from make_chart import draw
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
@@ -98,6 +99,7 @@ def main():
     print("\n== Top 3 per app (excluding other)")
     for a in apps:
         print(a, [(r["category"], r["count"], f"{r['share']:.1%}") for r in top_categories(pooled, a)])
+    print("\n== Chart:", draw(OUT / "shares_by_app.csv", OUT / "top_problems.png"))
 
 
 if __name__ == "__main__":

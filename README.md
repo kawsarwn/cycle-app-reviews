@@ -15,6 +15,8 @@ I read the 1 to 3 star reviews of six cycle-tracking and wearable apps and count
 
 Check the "Human check" column before you trust a row. Two categories are confirmed.
 
+![Top 5 problems per app in negative reviews. Solid bars are confirmed by the human check; hatched bars are not.](results/top_problems.png)
+
 ## Share of negative reviews per category
 
 Each cell shows the share of that app's negative reviews (1 to 3 stars, English) that mention the problem, with the count in brackets. A review with two categories counts in both, so a column can add up to more than 100%. The table combines App Store and Google Play.
@@ -90,8 +92,8 @@ Watch the `notifications` numbers. In the 73, I chose `notifications` once and C
 This repository leaves out the raw reviews and labels because they contain review text. With them in `data/`:
 
 ```bash
-pip install openpyxl pytest
-python run_all.py   # prints every number above and writes results/
+pip install openpyxl matplotlib pytest
+python run_all.py   # prints every number above, writes results/ and draws the chart
 pytest -q           # tests on small made-up data
 ```
 
