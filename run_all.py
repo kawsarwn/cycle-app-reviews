@@ -72,6 +72,10 @@ def main():
     status = {r["category"]: r["status"] for r in agr}
     print(f"\n== Human check: {len(ids)} reviews; identical {exact}; at least one shared {overlap}")
     for r in agr:
+        if r["status"] != "too few to judge":
+            r["kappa_lo"], r["kappa_hi"] = agreement.bootstrap_kappa(human, labels, r["category"])
+        else:
+            r["kappa_lo"] = r["kappa_hi"] = ""
         print(r)
     write_csv(OUT / "agreement.csv", agr)
 
@@ -96,6 +100,11 @@ def main():
         print(f"{c:20} {status[c]:17}" + "".join(f"{x['share']:>8.1%} {x['count']:>5}" for x in cells))
     print(f"{'n reviews':38}" + "".join(f"{next(r for r in pooled if r['app'] == a)['n_reviews']:>15}" for a in apps)
           + f"{overall[0]['n_reviews']:>15}")
+    print("\n== prediction_accuracy share per store")
+    split = category_shares(reviews, labels, cats, by_store=True)
+    for a in apps:
+        print(a, {r["store"]: f"{r['share']:.1%} of {r['n_reviews']}" for r in split
+                  if r["app"] == a and r["category"] == "prediction_accuracy"})
     print("\n== Top 3 per app (excluding other)")
     for a in apps:
         print(a, [(r["category"], r["count"], f"{r['share']:.1%}") for r in top_categories(pooled, a)])

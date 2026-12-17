@@ -9,8 +9,8 @@ I read the 1 to 3 star reviews of six cycle-tracking and wearable apps and count
 ## Main findings
 
 - **Cycle-app users complain most about price and paywalls.** `subscription_price` appears in 60% of Lively's negative reviews, 56% of Natural Cycles', 46% of Flo's and 35% of Clue's. My human check confirmed this category (kappa 0.70).
-- **Oura reviewers write about the device failing more than about price.** Their top categories: `bugs_crashes` 25%, `prediction_accuracy` 19%, `pairing_sync` 19%, `battery_hardware` 18%. Price comes up in 12%. WHOOP reviewers split three ways: `subscription_price` 22%, `prediction_accuracy` 21%, `bugs_crashes` 20%.
-- **Natural Cycles, Oura and WHOOP get about four times as many wrong-prediction complaints as Flo and Clue.** `prediction_accuracy` sits near 20% for those three and near 5% for Flo and Clue. My human check confirmed this category (kappa 0.65).
+- **Oura reviewers write about the app and ring not working more than about price.** Their top categories: `bugs_crashes` 25%, `prediction_accuracy` 19%, `pairing_sync` 19%, `battery_hardware` 18%. Price comes up in 12%. WHOOP reviewers split three ways: `subscription_price` 22%, `prediction_accuracy` 21%, `bugs_crashes` 20%.
+- **Natural Cycles, Oura and WHOOP get 2 to 6 times as many wrong-prediction complaints as Flo and Clue.** `prediction_accuracy` sits near 20% for those three and near 5% for Flo and Clue. The gap holds in both stores but its size depends on the store: on Google Play it is 12 to 18% against 5 to 6%, on the App Store 23 to 27% against 4 to 6%. My human check confirmed this category (kappa 0.65), with a wide margin of error (see below).
 - **WHOOP's AI assistant draws 10% of its negative reviews.** No other app goes above 3% on `ai_assistant`. My human check had too few cases to confirm this category.
 
 Check the "Human check" column before you trust a row. Two categories are confirmed.
@@ -67,12 +67,14 @@ I built this project with Claude, an AI model. Claude wrote the scripts and made
 
 I labelled 73 reviews by hand. Claude and I gave the same categories on 31 of them (42.5%) and shared at least one category on 56 (76.7%).
 
-| Category | Me | Claude | Both | Kappa | Result |
-|---|---|---|---|---|---|
-| `subscription_price` | 37 | 36 | 31 | 0.70 | confirmed |
-| `prediction_accuracy` | 10 | 10 | 7 | 0.65 | confirmed |
-| `bugs_crashes` | 8 | 16 | 7 | 0.51 | low confidence: Claude uses it twice as often |
-| the other 10 categories | | | | | too few to judge (under 10 cases) |
+| Category | Me | Claude | Both | Kappa | 95% range | Result |
+|---|---|---|---|---|---|---|
+| `subscription_price` | 37 | 36 | 31 | 0.70 | 0.52 to 0.86 | confirmed |
+| `prediction_accuracy` | 10 | 10 | 7 | 0.65 | 0.33 to 0.88 | confirmed, but weak |
+| `bugs_crashes` | 8 | 16 | 7 | 0.51 | 0.23 to 0.75 | low confidence: Claude uses it twice as often |
+| the other 10 categories | | | | | | too few to judge (under 10 cases) |
+
+With only 73 reviews, kappa comes with a wide margin. The 95% range comes from resampling the 73 reviews 5,000 times. For `prediction_accuracy` the low end sits far below 0.6, so treat "confirmed" there as a first sign, not proof.
 
 Watch the `notifications` numbers. In the 73, I chose `notifications` once and Claude chose it nine times. Claude also tagged upsell pop-ups as `notifications`. I expect the Clue and Flo shares run too high.
 
@@ -82,6 +84,7 @@ Watch the `notifications` numbers. In the 73, I chose `notifications` once and C
 - **An AI model made most labels.** A human confirmed 2 of 13 categories, on a small check.
 - **The human check is small and not random.** I labelled 73 of a random 200 and chose which ones. My 73 are longer and more about money than the ones I skipped.
 - **The earlier "spot check" doesn't count.** Another AI tool filled in both earlier passes. PLAN.md keeps them as a record; this README doesn't use them.
+- **The stores mix different time periods.** App Store reviewers complain more about predictions and notifications, and Google Play reviewers more about bugs, in most apps. Natural Cycles is 68% App Store and Flo 15%, so store mix shifts the combined numbers. `results/shares_by_app_store.csv` has each store on its own.
 - **Apple caps its feed.** It returns at most 500 recent reviews per country, so for busy apps the App Store data covers less than 12 months. For Flo, the earliest negative App Store review dates from 31 January 2026 (see `results/coverage.csv`). Google Play covers the full year and supplies most of the data.
 - **Google Play doesn't split by country.** It returned the same English reviews for the US and Canada, so I collected it once.
 - **The apps differ in size.** Flo has 3,801 negative reviews; Lively has 303 and Natural Cycles 280.

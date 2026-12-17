@@ -28,6 +28,23 @@ def cohen_kappa(a, b):
     return (po - pe) / (1 - pe)
 
 
+def bootstrap_kappa(owner, model, category, n=5000, seed=20261213):
+    """95% bootstrap interval for one category's kappa: resample reviews with replacement."""
+    import random
+    rng = random.Random(seed)
+    ids = sorted(owner)
+    a = [category in owner[i] for i in ids]
+    b = [category in model[i] for i in ids]
+    ks = []
+    for _ in range(n):
+        ix = [rng.randrange(len(ids)) for _ in ids]
+        k = cohen_kappa([a[j] for j in ix], [b[j] for j in ix])
+        if k is not None:
+            ks.append(k)
+    ks.sort()
+    return ks[int(0.025 * len(ks))], ks[int(0.975 * len(ks)) - 1]
+
+
 def read_owner(path=ROOT / "data" / "spotcheck_filled.xlsx"):
     ws = load_workbook(path, data_only=True)["Spotcheck"]
     hdr = [c.value for c in ws[1]]
